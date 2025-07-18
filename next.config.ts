@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import withRspack from 'next-rspack';
 
 const isGithubActions = process.env.GITHUB_ACTIONS === 'true';
 const basePath = isGithubActions ? process.env.BASE_PATH || '' : '';
@@ -10,4 +11,4 @@ const nextConfig: NextConfig = {
   /* config options here */
 };
 
-export default nextConfig;
+export default withRspack(nextConfig);
